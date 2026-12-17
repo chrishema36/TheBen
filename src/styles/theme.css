@@ -1,0 +1,40 @@
+:root {
+  --background: #0b0b0a;
+  --foreground: #efece6;
+  --tint-2: #12110f;
+  --tint-3: #ede8df;
+  --primary: #f2eee6;
+  --primary-foreground: #12110f;
+  --secondary: #d9b24c;
+  --secondary-foreground: #12110f;
+  --accent: #d4ad48;
+  --rich: #e5be53;
+  --fog: #c7b68a;
+  --deep: #050504;
+  --card: #161513;
+  --card-foreground: #efece6;
+  --muted-foreground: #969081;
+  --band-ink: #12110f;
+
+  --font-heading: 'Oswald', 'Barlow Condensed', sans-serif;
+  --font-body: 'Geist', 'Inter Tight', 'Inter', sans-serif;
+  --font-signature: 'Alex Brush', cursive;
+  --font-mono: 'JetBrains Mono', monospace;
+  --heading-weight: 600;
+
+  --text-body: clamp(0.875rem, 1vw, 1rem);
+  --text-body-lg: clamp(1rem, 1.2vw, 1.25rem);
+  --text-small: clamp(0.75rem, 0.82vw, 0.8125rem);
+
+  --gutter: clamp(1.25rem, 2.05vw, 2.25rem);
+  --container: calc(100% - var(--gutter) * 2);
+  --gap: clamp(1rem, 2vw, 2rem);
+  --section-space: clamp(4rem, 9svh, 7rem);
+
+  --pebble-tile: 480px;
+  --pebble-blend: multiply;
+  --radius-card: 0.75rem;
+
+  --vu: min(1vw, calc(1.8 * max(1svh, 7px)));
+  --pu: min(1vw, calc(0.5 * max(1lvh, 6.4px)));
+}

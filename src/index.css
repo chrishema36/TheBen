@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+}
+
+/* Marquee animations */
+@keyframes marquee-horizontal {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-horizontal-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-horizontal 90s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-horizontal-reverse 90s linear infinite;
+  will-change: transform;
+}
+
+.animate-polaroid-marquee {
+  animation: marquee-horizontal 80s linear infinite;
+  will-change: transform;
+}
+
+.animate-polaroid-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Editorial buttons matching reference pill wipe behavior */
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-primary::before,
+.btn-secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  transform: translateY(102%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 0;
+}
+
+.btn-primary:hover::before,
+.btn-secondary:hover::before {
+  transform: translateY(0%);
+}
+
+.btn-primary .btn-label,
+.btn-secondary .btn-label {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.btn-primary {
+  background-color: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.btn-primary::before {
+  background-color: var(--primary);
+}
+
+.btn-primary:hover {
+  color: var(--tint-2);
+}
+
+.btn-secondary {
+  background-color: var(--tint-2);
+  color: var(--primary);
+  min-height: 3rem;
+  padding: 0 2rem;
+  font-size: 0.875rem;
+}
+
+.btn-secondary::before {
+  background-color: var(--secondary);
+}
+
+.btn-secondary:hover {
+  color: var(--tint-2);
+}
+
+/* Signature SVG stroke animation */
+@keyframes signature-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signature-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.signature-stroke.is-drawn {
+  animation: signature-draw 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Surface texture helpers */
+.tex-pebble-cream {
+  background-image: url('/textures/tex-pebble.webp');
+  background-size: var(--pebble-tile, 480px) var(--pebble-tile, 480px);
+  background-repeat: repeat;
+  mix-blend-mode: screen;
+}
+
+.tex-pebble-dark {
+  background-image: url('/textures/tex-pebble.webp');
+  background-size: var(--pebble-tile, 480px) var(--pebble-tile, 480px);
+  background-repeat: repeat;
+  mix-blend-mode: soft-light;
+}
+
+.tex-grain-dark {
+  background-image: url('/textures/tex-grain.webp');
+  background-size: 170px 170px;
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+}
+
+.tex-leather-dark {
+  background-image: url('/textures/tex-leather.webp');
+  background-size: 512px 512px;
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+.tex-light-soft {
+  background-image: url('/textures/tex-light.webp');
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: soft-light;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--muted-foreground) 45%, transparent);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-polaroid-marquee {
+    animation: none;
+  }
+}
